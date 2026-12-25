@@ -1,28 +1,25 @@
+from app.routes import user_routes
+from app.routes import auth_routes
+from app.routes import chat_routes
+from app.routes import token_routes
+from app.routes import health_routes
+from app.routes import usage_routes
+from app.routes import transformer_routes
+from app.routes import document_routes
+
 from fastapi import FastAPI
-import uvicorn
-klu = FastAPI(title="AI Tutor",
-             description="AI Tutor pbl project",
-             version="1.0.0"
-             )
 
+app = FastAPI(title="AI Tutor",description="AI Tutor - Generative AI and AI Platform Engineering PBL Project",version="1.0.0")
 
-@klu.get("/")
+app.include_router(health_routes.router)
+app.include_router(user_routes.router)
+app.include_router(auth_routes.router)
+app.include_router(chat_routes.router)
+app.include_router(token_routes.router)
+app.include_router(usage_routes.router)
+app.include_router(transformer_routes.router)
+app.include_router(document_routes.router)
+
+@app.get("/",tags=["Home"],summary="Welcome to AI Tutor",description="Displays the welcome message of the AI Tutor application.")
 def home():
-    return {"message":"Welcome to AI Tutor Project"}
-@klu.get("/demo")
-def demo():
-    return {"message":"KL University"}
-@klu.get("/askquestion")
-def ask():
-    return {"message":"What is LLM","Answer":"Large Language Model"}
-@klu.get("/student")
-def student():
-    return {"id":1,"name":"Ram","gender":"male","course":"DSA"}
-@klu.get("/students")
-def getstudents():
-    return [{"id":1,"name":"Ram","gender":"male","course":"DSA"},
-            {"id":2,"name":"Klu","gender":"male","course":"DSA"},
-            {"id":3,"name":"Seetha","gender":"female","course":"DSA"}
-            ]
-if __name__ == "__main__":
-    uvicorn.run("main:klu",host="127.0.0.1",port=2027,reload=True)
+    return {"success": True,"message": "Welcome to AI Tutor Backend"}
